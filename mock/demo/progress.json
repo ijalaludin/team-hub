@@ -1,0 +1,60 @@
+[
+  {
+    "id": "prg_001", "taskId": "tsk_th1", "authorId": "usr_dev1", "source": "WEB",
+    "statusAfter": "IN_PROGRESS", "percent": 50,
+    "completedWork": "App scaffolded with TypeScript and Tailwind. Prisma installed.",
+    "pendingWork": "Connect to SQL Server, base layout.",
+    "blockers": null,
+    "filesModified": "package.json, tsconfig.json, tailwind.config.ts",
+    "dbChanges": null, "apiChanges": null,
+    "testResults": "npm run build passes",
+    "createdAt": "2026-11-05T17:00:00Z"
+  },
+  {
+    "id": "prg_002", "taskId": "tsk_th1", "authorId": "usr_dev1", "source": "API",
+    "statusAfter": "DONE", "percent": 100,
+    "completedWork": "Prisma connected to SQL Server, db.ts singleton, base layout with header and sidebar.",
+    "pendingWork": "None.",
+    "blockers": null,
+    "filesModified": "prisma/schema.prisma, src/server/db.ts, src/app/layout.tsx, .env.example",
+    "dbChanges": "Initial empty migration created",
+    "apiChanges": null,
+    "testResults": "Build passes; prisma migrate dev runs against local SQL Server Express",
+    "createdAt": "2026-11-09T16:20:00Z"
+  },
+  {
+    "id": "prg_003", "taskId": "tsk_th2", "authorId": "usr_dev1", "source": "API",
+    "statusAfter": "IN_PROGRESS", "percent": 50,
+    "completedWork": "User model, bcrypt helpers, Auth.js Credentials config, login page.",
+    "pendingWork": "Middleware redirect, requireRole() guard, unit tests.",
+    "blockers": null,
+    "filesModified": "prisma/schema.prisma, src/server/auth/config.ts, src/server/auth/password.ts, src/app/(auth)/login/page.tsx",
+    "dbChanges": "Added User table (migration 20261208_add_user)",
+    "apiChanges": "POST /api/auth/callback/credentials (Auth.js)",
+    "testResults": "Manual login works with seeded Team Lead; no automated tests yet",
+    "createdAt": "2026-12-09T15:40:00Z"
+  },
+  {
+    "id": "prg_004", "taskId": "tsk_th4", "authorId": "usr_dev3", "source": "WEB",
+    "statusAfter": "BLOCKED", "percent": 0,
+    "completedWork": "Read the review note and updated the plan draft locally.",
+    "pendingWork": "Add versioning step, resubmit plan, start plans.ts service.",
+    "blockers": "Needs requireRole() from TH-2 to protect the review endpoint.",
+    "filesModified": null,
+    "dbChanges": null, "apiChanges": null,
+    "testResults": null,
+    "createdAt": "2026-12-09T10:05:00Z"
+  },
+  {
+    "id": "prg_005", "taskId": "tsk_cp1", "authorId": "usr_dev3", "source": "API",
+    "statusAfter": "IN_REVIEW", "percent": 100,
+    "completedWork": "All plan steps done. Reset tokens hashed, expire after 30 min, other sessions revoked.",
+    "pendingWork": "Team Lead code review.",
+    "blockers": null,
+    "filesModified": "src/features/password-reset/service.ts, src/features/password-reset/page.tsx, src/emails/reset-password.tsx",
+    "dbChanges": "Added PasswordResetToken table",
+    "apiChanges": "POST /api/password-reset/request, POST /api/password-reset/confirm",
+    "testResults": "14 tests passing (vitest), e2e reset flow passing",
+    "createdAt": "2026-12-10T08:15:00Z"
+  }
+]

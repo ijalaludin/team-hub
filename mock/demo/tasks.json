@@ -1,0 +1,90 @@
+[
+  {
+    "id": "tsk_th1", "projectId": "prj_th", "number": 1, "code": "TH-1",
+    "title": "Project scaffold and database connection",
+    "description": "Create the Next.js + TypeScript app, Tailwind, Prisma with SQL Server, and the base layout.",
+    "type": "CHORE", "status": "DONE", "priority": "HIGH",
+    "assigneeId": "usr_dev1", "createdById": "usr_lead", "dueDate": "2026-11-10",
+    "scope": ["package.json", "tsconfig.json", "prisma/schema.prisma", "src/server/db.ts", "src/app/layout.tsx"],
+    "dependsOn": [],
+    "branch": "feature/TH-1-scaffold", "mondayUrl": "https://example.monday.com/boards/7012345678/pulses/7101000001",
+    "createdAt": "2026-11-02T10:00:00Z", "updatedAt": "2026-11-09T16:20:00Z"
+  },
+  {
+    "id": "tsk_th2", "projectId": "prj_th", "number": 2, "code": "TH-2",
+    "title": "Email login with Team Lead / Developer roles",
+    "description": "Auth.js credentials login, bcrypt password hashing, role guards for pages and API routes.",
+    "type": "FEATURE", "status": "IN_PROGRESS", "priority": "HIGH",
+    "assigneeId": "usr_dev1", "createdById": "usr_lead", "dueDate": "2026-12-12",
+    "scope": ["src/server/auth/**", "src/app/(auth)/**", "src/middleware.ts"],
+    "dependsOn": ["TH-1"],
+    "branch": "feature/TH-2-email-login", "mondayUrl": "https://example.monday.com/boards/7012345678/pulses/7101000002",
+    "createdAt": "2026-11-02T10:05:00Z", "updatedAt": "2026-12-09T15:40:00Z"
+  },
+  {
+    "id": "tsk_th3", "projectId": "prj_th", "number": 3, "code": "TH-3",
+    "title": "Projects and task board",
+    "description": "Project list, task board grouped by status, list view with filters, propose-task form.",
+    "type": "FEATURE", "status": "PLANNED", "priority": "HIGH",
+    "assigneeId": "usr_dev2", "createdById": "usr_lead", "dueDate": "2026-12-19",
+    "scope": ["src/server/services/projects.ts", "src/app/(app)/projects/**", "src/components/board/**"],
+    "dependsOn": ["TH-1"],
+    "branch": "feature/TH-3-task-board", "mondayUrl": "https://example.monday.com/boards/7012345678/pulses/7101000003",
+    "createdAt": "2026-11-03T09:00:00Z", "updatedAt": "2026-12-08T11:00:00Z"
+  },
+  {
+    "id": "tsk_th4", "projectId": "prj_th", "number": 4, "code": "TH-4",
+    "title": "Plan workflow (draft, submit, review, approve)",
+    "description": "Plan editor with ordered steps, submit for review, Team Lead approve or request changes.",
+    "type": "FEATURE", "status": "BLOCKED", "priority": "MEDIUM",
+    "assigneeId": "usr_dev3", "createdById": "usr_lead", "dueDate": "2026-12-23",
+    "scope": ["src/server/services/plans.ts", "src/app/(app)/tasks/[code]/plan/**"],
+    "dependsOn": ["TH-2"],
+    "branch": "feature/TH-4-plan-workflow", "mondayUrl": "https://example.monday.com/boards/7012345678/pulses/7101000004",
+    "createdAt": "2026-11-03T09:10:00Z", "updatedAt": "2026-12-09T10:05:00Z"
+  },
+  {
+    "id": "tsk_th5", "projectId": "prj_th", "number": 5, "code": "TH-5",
+    "title": "Copy for AI brief and REST API tokens",
+    "description": "Generate the markdown task brief and let developers create personal API tokens for their AI tools.",
+    "type": "ENHANCEMENT", "status": "BACKLOG", "priority": "MEDIUM",
+    "assigneeId": null, "createdById": "usr_lead", "dueDate": null,
+    "scope": ["src/server/services/brief.ts", "src/server/services/tokens.ts", "src/app/api/v1/**"],
+    "dependsOn": ["TH-2", "TH-4"],
+    "branch": null, "mondayUrl": "https://example.monday.com/boards/7012345678/pulses/7101000005",
+    "createdAt": "2026-11-04T14:00:00Z", "updatedAt": "2026-11-04T14:00:00Z"
+  },
+  {
+    "id": "tsk_th6", "projectId": "prj_th", "number": 6, "code": "TH-6",
+    "title": "Board columns overflow on small screens",
+    "description": "Proposed by Marcus: columns should scroll horizontally on phones instead of squeezing.",
+    "type": "BUG", "status": "BACKLOG", "priority": "LOW",
+    "assigneeId": null, "createdById": "usr_dev3", "dueDate": null,
+    "scope": [],
+    "dependsOn": ["TH-3"],
+    "branch": null, "mondayUrl": null,
+    "createdAt": "2026-12-07T13:25:00Z", "updatedAt": "2026-12-07T13:25:00Z"
+  },
+  {
+    "id": "tsk_cp1", "projectId": "prj_cp", "number": 1, "code": "CP-1",
+    "title": "Password reset by email",
+    "description": "Customers request a reset link valid for 30 minutes; old sessions are signed out after reset.",
+    "type": "FEATURE", "status": "IN_REVIEW", "priority": "URGENT",
+    "assigneeId": "usr_dev3", "createdById": "usr_lead", "dueDate": "2026-12-11",
+    "scope": ["src/features/password-reset/**", "src/emails/reset-password.tsx"],
+    "dependsOn": [],
+    "branch": "feature/CP-1-password-reset", "mondayUrl": "https://example.monday.com/boards/7012399999/pulses/7201000001",
+    "createdAt": "2026-11-20T09:00:00Z", "updatedAt": "2026-12-10T08:15:00Z"
+  },
+  {
+    "id": "tsk_cp2", "projectId": "prj_cp", "number": 2, "code": "CP-2",
+    "title": "Export invoices as PDF",
+    "description": "Add a Download PDF button on the invoice page, matching the printed invoice layout.",
+    "type": "ENHANCEMENT", "status": "PLANNED", "priority": "MEDIUM",
+    "assigneeId": "usr_dev2", "createdById": "usr_lead", "dueDate": "2027-01-08",
+    "scope": ["src/features/invoices/pdf/**"],
+    "dependsOn": [],
+    "branch": null, "mondayUrl": "https://example.monday.com/boards/7012399999/pulses/7201000002",
+    "createdAt": "2026-12-01T11:00:00Z", "updatedAt": "2026-12-09T09:30:00Z"
+  }
+]

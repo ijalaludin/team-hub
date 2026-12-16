@@ -1,0 +1,76 @@
+[
+  {
+    "id": "pln_th1", "taskId": "tsk_th1",
+    "overview": "Scaffold with create-next-app, add Tailwind and Prisma, point Prisma at SQL Server, create the base layout.",
+    "status": "APPROVED", "reviewNote": null, "approvedById": "usr_lead", "approvedAt": "2026-11-03T12:00:00Z",
+    "version": 1, "updatedAt": "2026-11-03T12:00:00Z",
+    "steps": [
+      { "id": "stp_th1_1", "order": 1, "title": "Run create-next-app with TypeScript + Tailwind", "detail": null, "isDone": true },
+      { "id": "stp_th1_2", "order": 2, "title": "Add Prisma with sqlserver provider", "detail": "DATABASE_URL in .env, .env.example committed", "isDone": true },
+      { "id": "stp_th1_3", "order": 3, "title": "Create src/server/db.ts singleton client", "detail": null, "isDone": true },
+      { "id": "stp_th1_4", "order": 4, "title": "Base layout with header and sidebar", "detail": null, "isDone": true }
+    ]
+  },
+  {
+    "id": "pln_th2", "taskId": "tsk_th2",
+    "overview": "Use Auth.js v5 Credentials provider with JWT sessions. Role is stored in the token. Guards protect pages (middleware) and API handlers (requireRole helper).",
+    "status": "APPROVED", "reviewNote": "Approved. Keep the requireRole helper in src/server/auth so other modules can import it.", "approvedById": "usr_lead", "approvedAt": "2026-11-12T10:30:00Z",
+    "version": 2, "updatedAt": "2026-11-12T10:30:00Z",
+    "steps": [
+      { "id": "stp_th2_1", "order": 1, "title": "User model + bcrypt helpers", "detail": null, "isDone": true },
+      { "id": "stp_th2_2", "order": 2, "title": "Auth.js config with Credentials provider", "detail": null, "isDone": true },
+      { "id": "stp_th2_3", "order": 3, "title": "Login page", "detail": null, "isDone": true },
+      { "id": "stp_th2_4", "order": 4, "title": "Middleware redirect for signed-out users", "detail": null, "isDone": false },
+      { "id": "stp_th2_5", "order": 5, "title": "requireRole() guard for API routes", "detail": "Returns 401/403 JSON errors", "isDone": false },
+      { "id": "stp_th2_6", "order": 6, "title": "Unit tests for guards and password hashing", "detail": null, "isDone": false }
+    ]
+  },
+  {
+    "id": "pln_th3", "taskId": "tsk_th3",
+    "overview": "Service layer for projects/tasks first, then the board UI. Task numbers are generated per project inside a transaction.",
+    "status": "SUBMITTED", "reviewNote": null, "approvedById": null, "approvedAt": null,
+    "version": 1, "updatedAt": "2026-12-08T11:00:00Z",
+    "steps": [
+      { "id": "stp_th3_1", "order": 1, "title": "projects.ts service: list, create, get by key", "detail": null, "isDone": false },
+      { "id": "stp_th3_2", "order": 2, "title": "Task create with per-project numbering", "detail": "Transaction to avoid duplicate codes", "isDone": false },
+      { "id": "stp_th3_3", "order": 3, "title": "Board page grouped by status", "detail": null, "isDone": false },
+      { "id": "stp_th3_4", "order": 4, "title": "List view with status/assignee filters", "detail": null, "isDone": false },
+      { "id": "stp_th3_5", "order": 5, "title": "Propose-task form", "detail": null, "isDone": false }
+    ]
+  },
+  {
+    "id": "pln_th4", "taskId": "tsk_th4",
+    "overview": "Plan editor saves overview and steps together. Submitting locks the plan until the Team Lead reviews it.",
+    "status": "CHANGES_REQUESTED", "reviewNote": "Editing an approved plan must create a new version and go back to DRAFT. Please add that step.", "approvedById": null, "approvedAt": null,
+    "version": 1, "updatedAt": "2026-12-05T15:00:00Z",
+    "steps": [
+      { "id": "stp_th4_1", "order": 1, "title": "plans.ts service: upsert plan with steps", "detail": null, "isDone": false },
+      { "id": "stp_th4_2", "order": 2, "title": "Submit and review endpoints", "detail": null, "isDone": false },
+      { "id": "stp_th4_3", "order": 3, "title": "Plan editor UI", "detail": null, "isDone": false }
+    ]
+  },
+  {
+    "id": "pln_cp1", "taskId": "tsk_cp1",
+    "overview": "Signed single-use reset tokens stored hashed, 30-minute expiry, revoke all sessions after a successful reset.",
+    "status": "APPROVED", "reviewNote": null, "approvedById": "usr_lead", "approvedAt": "2026-11-21T09:45:00Z",
+    "version": 1, "updatedAt": "2026-11-21T09:45:00Z",
+    "steps": [
+      { "id": "stp_cp1_1", "order": 1, "title": "Reset token table + service", "detail": null, "isDone": true },
+      { "id": "stp_cp1_2", "order": 2, "title": "Request-reset page and email template", "detail": null, "isDone": true },
+      { "id": "stp_cp1_3", "order": 3, "title": "Set-new-password page", "detail": null, "isDone": true },
+      { "id": "stp_cp1_4", "order": 4, "title": "Sign out other sessions", "detail": null, "isDone": true },
+      { "id": "stp_cp1_5", "order": 5, "title": "Integration tests", "detail": null, "isDone": true }
+    ]
+  },
+  {
+    "id": "pln_cp2", "taskId": "tsk_cp2",
+    "overview": "Render the invoice with a server-side PDF library using the same component as the print view.",
+    "status": "DRAFT", "reviewNote": null, "approvedById": null, "approvedAt": null,
+    "version": 1, "updatedAt": "2026-12-09T09:30:00Z",
+    "steps": [
+      { "id": "stp_cp2_1", "order": 1, "title": "Pick PDF library (react-pdf vs Playwright print)", "detail": null, "isDone": false },
+      { "id": "stp_cp2_2", "order": 2, "title": "PDF route handler", "detail": null, "isDone": false },
+      { "id": "stp_cp2_3", "order": 3, "title": "Download button on invoice page", "detail": null, "isDone": false }
+    ]
+  }
+]

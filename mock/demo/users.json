@@ -1,0 +1,7 @@
+[
+  { "id": "usr_lead", "email": "lead@teamhub.local", "name": "Aisha Rahman", "role": "TEAM_LEAD", "passwordHash": "$2b$10$Kx05C/4aeroaHysDbYOcwOs6y7nPutkGpEeti23t4BHs905CRm3b6", "isActive": true, "createdAt": "2026-11-02T09:00:00Z" },
+  { "id": "usr_dev1", "email": "daniel@teamhub.local", "name": "Daniel Tan", "role": "DEVELOPER", "passwordHash": "$2b$10$GKYCNaoValk21v./BfkzmOEnQ2bQ9gNmhnmyyH/F3q5nQKomoYbAi", "isActive": true, "createdAt": "2026-11-02T09:10:00Z" },
+  { "id": "usr_dev2", "email": "priya@teamhub.local", "name": "Priya Nair", "role": "DEVELOPER", "passwordHash": "$2b$10$j8bMRAybwb/L4Fgp0czAZuHVDu5LJb..2s54lLnY9u.tRBGziqR7y", "isActive": true, "createdAt": "2026-11-02T09:12:00Z" },
+  { "id": "usr_dev3", "email": "marcus@teamhub.local", "name": "Marcus Lee", "role": "DEVELOPER", "passwordHash": "$2b$10$Eq/l.Eb/dyGdOE4vG2oDEeXxSXW.5oR8zv/b2BhGn9rj3YFGMMGmm", "isActive": true, "createdAt": "2026-11-03T08:30:00Z" },
+  { "id": "usr_dev4", "email": "sofia@teamhub.local", "name": "Sofia Garcia", "role": "DEVELOPER", "passwordHash": "$2b$10$ADkknufVmPWhcKpzgc9dceWiUCdFHozRtTvxE88LMMoHen.5ZzhGO", "isActive": false, "createdAt": "2026-11-03T08:35:00Z" }
+]

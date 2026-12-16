@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Theme tokens. Light is the default; dark is set by <html data-theme="dark">. */
+:root {
+  --page: #e9eaec;
+  --canvas: #f5f5f4;
+  --surface: #ffffff;
+  --surface-2: #f3f4f4;
+  --surface-3: #ebeced;
+  --line: #e7e8e9;
+  --ink: #141516;
+  --ink-2: #4a4e54;
+  --muted: #6c7178;
+  --inverse: #141516;
+  --inverse-ink: #ffffff;
+  --lime: #b6f04a;
+  --lime-strong: #9bd630;
+  --lime-ink: #142a06;
+  /* Card rarities (Collection): the same in both themes, picked to read on light and dark surfaces */
+  --rarity-common: #8a9099;
+  --rarity-uncommon: #2fa85a;
+  --rarity-rare: #2f80ed;
+  --rarity-epic: #8b5cf6;
+  --rarity-legendary: #e8a317;
+  --forest-1: #23a14f;
+  --forest-2: #0c3d2a;
+  --chart-open: #1c1d1f;
+  --chart-done: #9bd630;
+  --ok: #1f9d55;
+  --warn: #c98a06;
+  --danger: #dc3c3c;
+  --info: #2563eb;
+  --ok-soft: #e6f6ea;
+  --warn-soft: #fdf3dc;
+  --danger-soft: #fde8e8;
+  --info-soft: #e5edfd;
+  --ring: #141516;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #0a0b0c;
+  --canvas: #111214;
+  --surface: #18191c;
+  --surface-2: #1f2124;
+  --surface-3: #282a2e;
+  --line: #2a2c30;
+  --ink: #f1f2f3;
+  --ink-2: #c4c8cd;
+  --muted: #959aa1;
+  --inverse: #f1f2f3;
+  --inverse-ink: #111214;
+  --lime: #b6f04a;
+  --lime-strong: #a6e23a;
+  --lime-ink: #142a06;
+  --forest-1: #1f8f46;
+  --forest-2: #0a2f21;
+  --chart-open: #d9dce0;
+  --chart-done: #a6e23a;
+  --ok: #4ccb7f;
+  --warn: #f0b43c;
+  --danger: #f2706f;
+  --info: #7aa5ff;
+  --ok-soft: #133222;
+  --warn-soft: #3a2c0c;
+  --danger-soft: #3d1717;
+  --info-soft: #172544;
+  --ring: #b6f04a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-inverse: var(--inverse);
+  --color-inverse-ink: var(--inverse-ink);
+  --color-lime: var(--lime);
+  --color-lime-strong: var(--lime-strong);
+  --color-lime-ink: var(--lime-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-info-soft: var(--info-soft);
+  --color-rarity-common: var(--rarity-common);
+  --color-rarity-uncommon: var(--rarity-uncommon);
+  --color-rarity-rare: var(--rarity-rare);
+  --color-rarity-epic: var(--rarity-epic);
+  --color-rarity-legendary: var(--rarity-legendary);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+body {
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Lime fill with the diagonal hatch from the reference chart. */
+.hatch-lime {
+  background-color: var(--chart-done);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.28) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+/* Striped "remaining" track used by progress bars. */
+.track-striped {
+  background-color: var(--surface-2);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--surface-3) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+.featured-forest {
+  background: linear-gradient(160deg, var(--forest-1) 0%, var(--forest-2) 78%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ScrollMotion (GSAP + ScrollTrigger): marked elements stay hidden until their wrapper has set up, then GSAP's
+   inline styles take over, so anything React mounts later shows normally. Scoped to html.js (set by an inline
+   script) so the page still shows everything without JavaScript. */
+.js [data-motion]:not([data-motion-ready]) [data-reveal],
+.js [data-motion]:not([data-motion-ready]) [data-stagger] > * {
+  visibility: hidden;
+}
+
+/* Sliding nav highlight (useNavPill): once the pill is placed, it is the active link's background. */
+[data-pill="ready"] [aria-current="page"] {
+  background-color: transparent;
+}
+[data-pill="ready"] > a {
+  transition-duration: 400ms; /* link colour follows the pill as it slides */
+}
+/* The same pill behind tabs (TaskTabs.tsx). */
+[data-pill="ready"] > [role="tab"][aria-selected="true"] {
+  background-color: transparent;
+}
+[data-pill="ready"] > [role="tab"] {
+  position: relative;
+  transition: color 400ms;
+}
+/* Pills inside other widgets (plan file list, Rendered / Source toggle) mark their active item with
+   data-pill-active; nested items, so not only direct children. */
+[data-pill="ready"] [data-pill-active="true"] {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Navigation overlay's top bar (NavigationOverlay.tsx) */
+@keyframes nav-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+/* Page skeleton (PageSkeleton.tsx): it only shows for slow page changes, so a quick fade is enough */
+@keyframes skeleton-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.skeleton-in {
+  animation: skeleton-in 0.15s ease-out both;
+}
+
+/* Sticker cards (CardSticker.tsx): Epic and Legendary get a moving foil sheen. The reduced-motion rule above
+   stops the animation, leaving a still sheen. */
+@keyframes foil-sweep {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.45) 45%, rgb(255 255 255 / 0.1) 55%, transparent 70%);
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+  animation: foil-sweep 3.2s linear infinite;
+}
+
+/* Overview chest card: the waiting chest bobs gently (stopped by the reduced-motion rule) */
+@keyframes chest-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1.5deg); }
+}
+.chest-idle {
+  animation: chest-bob 2.4s ease-in-out infinite;
+}

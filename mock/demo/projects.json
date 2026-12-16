@@ -1,0 +1,22 @@
+[
+  {
+    "id": "prj_th",
+    "key": "TH",
+    "name": "TeamHub",
+    "description": "Internal tool to record tasks/enhancements, plans and progress for the dev team.",
+    "repoUrl": "https://github.com/example/team-hub",
+    "defaultBranch": "main",
+    "createdById": "usr_lead",
+    "createdAt": "2026-11-02T09:30:00Z"
+  },
+  {
+    "id": "prj_cp",
+    "key": "CP",
+    "name": "Customer Portal",
+    "description": "Self-service portal where customers manage their account and invoices.",
+    "repoUrl": "https://github.com/example/customer-portal",
+    "defaultBranch": "main",
+    "createdById": "usr_lead",
+    "createdAt": "2026-11-05T10:00:00Z"
+  }
+]
